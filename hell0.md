@@ -1,5 +1,4 @@
 ---
-title: "Untitled"
 order: 5
 type: database
 ---
