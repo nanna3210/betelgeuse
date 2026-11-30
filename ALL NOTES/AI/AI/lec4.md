@@ -1,5 +1,6 @@
 ---
 notion_page_id: 3f5db6aa-17a8-81dd-aed1-cf2fc45c51cd
+font: serif
 ---
 Excellent question! Let me break down **all these key components** in Spring AI's chat architecture. I'll explain each one and how they work together.
 
