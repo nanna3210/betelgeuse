@@ -1,0 +1,31 @@
+N,Title,SQL,Explain,Tables
+141,Rank employees by salary,"SELECT emp_id, emp_name, salary, RANK() OVER (ORDER BY salary DESC) AS rnk FROM employees;",Ranks employees by salary.,employees
+142,Dense rank employees per department,"SELECT emp_id, emp_name, department, salary, DENSE_RANK() OVER (PARTITION BY department ORDER BY salary DESC) AS drnk FROM employees;",Dense rank by department.,employees
+143,Running total of revenue,"SELECT order_date, SUM(total_amount) OVER (ORDER BY order_date) AS running_revenue FROM orders;",Running total of revenue by date.,orders
+144,Cumulative sales per month,"SELECT DATE_FORMAT(order_date, '%Y-%m') AS ym, SUM(total_amount) OVER (ORDER BY DATE_FORMAT(order_date, '%Y-%m')) AS cum_sales FROM orders;",Cumulative sales by month.,orders
+145,Get 2nd highest salary per department,"SELECT * FROM (SELECT emp_id, emp_name, department, salary, DENSE_RANK() OVER (PARTITION BY department ORDER BY salary DESC) AS drnk FROM employees) t WHERE drnk = 2;",Second highest salary per department.,employees
+146,LAG salary by department,"SELECT emp_id, emp_name, department, salary, LAG(salary) OVER (PARTITION BY department ORDER BY salary DESC) AS prev_salary FROM employees;",Previous salary in dept order.,employees
+147,LEAD salary by department,"SELECT emp_id, emp_name, department, salary, LEAD(salary) OVER (PARTITION BY department ORDER BY salary DESC) AS next_salary FROM employees;",Next salary in dept order.,employees
+148,Running count of orders,"SELECT order_date, COUNT(*) OVER (ORDER BY order_date) AS running_orders FROM orders;",Running order count.,orders
+149,Moving average of order amount (3 rows),"SELECT order_id, total_amount, AVG(total_amount) OVER (ORDER BY order_date ROWS BETWEEN 2 PRECEDING AND CURRENT ROW) AS mov_avg FROM orders;",3-row moving average.,orders
+150,Partitioned sum by status,"SELECT order_id, status, SUM(total_amount) OVER (PARTITION BY status) AS status_total FROM orders;",Sum per status using window.,orders
+151,Rank users by total spend,"SELECT u.user_id, u.full_name, SUM(o.total_amount) AS spend, RANK() OVER (ORDER BY SUM(o.total_amount) DESC) AS rnk FROM users u JOIN orders o ON u.user_id = o.user_id GROUP BY u.user_id, u.full_name;",Rank users by spend.,users,orders
+152,Row number per department,"SELECT emp_id, emp_name, department, ROW_NUMBER() OVER (PARTITION BY department ORDER BY salary DESC) AS rn FROM employees;",Row number by dept.,employees
+153,Percent rank of salaries,"SELECT emp_id, emp_name, salary, PERCENT_RANK() OVER (ORDER BY salary) AS pr FROM employees;",Percent rank of salary.,employees
+154,NTILE distribution of salaries,"SELECT emp_id, emp_name, salary, NTILE(4) OVER (ORDER BY salary DESC) AS quartile FROM employees;",Quartiles of salary.,employees
+155,First order per user,"SELECT * FROM (SELECT o.*, ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY order_date) AS rn FROM orders o) t WHERE rn = 1;",First order for each user.,orders
+156,Last order per user,"SELECT * FROM (SELECT o.*, ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY order_date DESC) AS rn FROM orders o) t WHERE rn = 1;",Last order for each user.,orders
+157,Compare order to previous order for user,"SELECT o.*, o.total_amount - LAG(o.total_amount) OVER (PARTITION BY user_id ORDER BY order_date) AS diff_prev FROM orders o;",Difference from previous order.,orders
+158,Running total per user,"SELECT o.*, SUM(total_amount) OVER (PARTITION BY user_id ORDER BY order_date) AS running_total FROM orders o;",Running total by user.,orders
+159,Average salary per department with window,"SELECT emp_id, emp_name, department, salary, AVG(salary) OVER (PARTITION BY department) AS dept_avg FROM employees;",Dept avg salary window.,employees
+160,Top 2 salaries per department,"SELECT * FROM (SELECT emp_id, emp_name, department, salary, DENSE_RANK() OVER (PARTITION BY department ORDER BY salary DESC) AS drnk FROM employees) t WHERE drnk <= 2;",Top 2 per department.,employees
+161,Running revenue per status,"SELECT order_id, status, SUM(total_amount) OVER (PARTITION BY status ORDER BY order_date) AS running_status_revenue FROM orders;",Running total per status.,orders
+162,Order count per user (window),"SELECT o.*, COUNT(*) OVER (PARTITION BY user_id) AS user_orders FROM orders o;",Orders per user as window.,orders
+163,Avg order amount per user (window),"SELECT o.*, AVG(total_amount) OVER (PARTITION BY user_id) AS avg_order FROM orders o;",Avg order per user window.,orders
+164,Rank products by price,"SELECT product_id, product_name, price, RANK() OVER (ORDER BY price DESC) AS rnk FROM products;",Ranks products by price.,products
+165,Lead order date per user,"SELECT o.*, LEAD(order_date) OVER (PARTITION BY user_id ORDER BY order_date) AS next_order_date FROM orders o;",Next order date per user.,orders
+166,Monthly revenue rank,"SELECT ym, revenue, RANK() OVER (ORDER BY revenue DESC) AS rnk FROM (SELECT DATE_FORMAT(order_date, '%Y-%m') AS ym, SUM(total_amount) AS revenue FROM orders GROUP BY ym) t;",Rank months by revenue.,orders
+167,Dept salary gap from max,"SELECT emp_id, emp_name, department, salary, MAX(salary) OVER (PARTITION BY department) - salary AS gap_to_max FROM employees;",Gap from dept max.,employees
+168,Order amount percentile,"SELECT order_id, total_amount, PERCENT_RANK() OVER (ORDER BY total_amount) AS pr FROM orders;",Percentile of order amount.,orders
+169,Top 3 orders by amount,"SELECT * FROM (SELECT order_id, total_amount, ROW_NUMBER() OVER (ORDER BY total_amount DESC) AS rn FROM orders) t WHERE rn <= 3;",Top 3 orders by amount.,orders
+170,Median salary approximation,"SELECT AVG(salary) AS median_salary FROM (SELECT salary FROM employees ORDER BY salary LIMIT 2 - (SELECT COUNT(*) FROM employees) % 2 OFFSET (SELECT (COUNT(*) - 1) / 2 FROM employees)) t;",Median salary approx.,employees

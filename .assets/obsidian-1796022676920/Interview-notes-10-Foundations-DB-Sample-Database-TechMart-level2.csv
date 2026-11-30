@@ -1,0 +1,36 @@
+N,Title,SQL,Explain,Tables
+26,Count users per country,"SELECT country, COUNT(*) AS user_count FROM users GROUP BY country;",Counts users in each country.,users
+27,Count users per city,"SELECT city, COUNT(*) AS user_count FROM users GROUP BY city;",Counts users in each city.,users
+28,Average salary per department,"SELECT department, AVG(salary) AS avg_salary FROM employees GROUP BY department;",Computes average salary per department.,employees
+29,Total revenue from orders,"SELECT SUM(total_amount) AS total_revenue FROM orders;",Sums all order totals.,orders
+30,Total revenue per status,"SELECT status, SUM(total_amount) AS revenue FROM orders GROUP BY status;",Sums revenue by order status.,orders
+31,Count orders per user,"SELECT user_id, COUNT(*) AS order_count FROM orders GROUP BY user_id;",Counts orders for each user.,orders
+32,Highest salary per department,"SELECT department, MAX(salary) AS max_salary FROM employees GROUP BY department;",Finds highest salary in each department.,employees
+33,Lowest salary per department,"SELECT department, MIN(salary) AS min_salary FROM employees GROUP BY department;",Finds lowest salary in each department.,employees
+34,Count products per category,"SELECT category, COUNT(*) AS product_count FROM products GROUP BY category;",Counts products in each category.,products
+35,Average product price per category,"SELECT category, AVG(price) AS avg_price FROM products GROUP BY category;",Computes average price per category.,products
+36,Departments having more than 5 employees,"SELECT department, COUNT(*) AS emp_count FROM employees GROUP BY department HAVING COUNT(*) > 5;",Shows departments with more than 5 employees.,employees
+37,Cities having more than 10 users,"SELECT city, COUNT(*) AS user_count FROM users GROUP BY city HAVING COUNT(*) > 10;",Shows cities with more than 10 users.,users
+38,Users created per month,"SELECT DATE_FORMAT(created_at, '%Y-%m') AS ym, COUNT(*) AS user_count FROM users GROUP BY ym ORDER BY ym;",Counts users created each month.,users
+39,Orders per year,"SELECT YEAR(order_date) AS yr, COUNT(*) AS order_count FROM orders GROUP BY yr ORDER BY yr;",Counts orders per year.,orders
+40,Revenue per month,"SELECT DATE_FORMAT(order_date, '%Y-%m') AS ym, SUM(total_amount) AS revenue FROM orders GROUP BY ym ORDER BY ym;",Sums revenue per month.,orders
+41,Count inactive users,"SELECT COUNT(*) AS inactive_users FROM users WHERE is_active = FALSE;",Counts users not active.,users
+42,Get countries having more than 100 users,"SELECT country, COUNT(*) AS user_count FROM users GROUP BY country HAVING COUNT(*) > 100;",Filters countries with more than 100 users.,users
+43,Top 3 cities with most users,"SELECT city, COUNT(*) AS user_count FROM users GROUP BY city ORDER BY user_count DESC LIMIT 3;",Returns top 3 cities by user count.,users
+44,Find average order amount,"SELECT AVG(total_amount) AS avg_order_amount FROM orders;",Computes average order value.,orders
+45,Departments with average salary > 70000,"SELECT department, AVG(salary) AS avg_salary FROM employees GROUP BY department HAVING AVG(salary) > 70000;",Filters departments by avg salary.,employees
+46,Count products with stock = 0,"SELECT COUNT(*) AS out_of_stock FROM products WHERE stock = 0;",Counts products out of stock.,products
+47,Count orders in 2024,"SELECT COUNT(*) AS orders_2024 FROM orders WHERE order_date >= '2024-01-01' AND order_date < '2025-01-01';",Counts orders placed in 2024.,orders
+48,Get categories where avg price > 500,"SELECT category, AVG(price) AS avg_price FROM products GROUP BY category HAVING AVG(price) > 500;",Filters categories by average price.,products
+49,Find total quantity sold per product,"SELECT product_id, SUM(quantity) AS total_qty FROM order_items GROUP BY product_id;",Totals quantity sold per product.,order_items
+50,Find top 5 products by quantity sold,"SELECT product_id, SUM(quantity) AS total_qty FROM order_items GROUP BY product_id ORDER BY total_qty DESC LIMIT 5;",Top 5 products by quantity.,order_items
+51,Users per country where count > 2,"SELECT country, COUNT(*) AS user_count FROM users GROUP BY country HAVING COUNT(*) > 2;",Filters countries by user count.,users
+52,Users with at least 2 orders,"SELECT user_id, COUNT(*) AS order_count FROM orders GROUP BY user_id HAVING COUNT(*) >= 2;",Filters users with 2 or more orders.,orders
+53,Average order amount per status > 200,"SELECT status, AVG(total_amount) AS avg_amount FROM orders GROUP BY status HAVING AVG(total_amount) > 200;",Filters statuses by avg order value.,orders
+54,Revenue per user > 500,"SELECT user_id, SUM(total_amount) AS revenue FROM orders GROUP BY user_id HAVING SUM(total_amount) > 500;",Filters users by revenue.,orders
+55,Categories with at least 3 products,"SELECT category, COUNT(*) AS product_count FROM products GROUP BY category HAVING COUNT(*) >= 3;",Filters categories by product count.,products
+56,Cities with avg order amount > 300,"SELECT u.city, AVG(o.total_amount) AS avg_order_amount FROM users u JOIN orders o ON u.user_id = o.user_id GROUP BY u.city HAVING AVG(o.total_amount) > 300;",Filters cities by avg order amount.,users,orders
+57,Departments with total salary > 150000,"SELECT department, SUM(salary) AS total_salary FROM employees GROUP BY department HAVING SUM(salary) > 150000;",Filters departments by total salary.,employees
+58,Products with total quantity sold > 2,"SELECT product_id, SUM(quantity) AS total_qty FROM order_items GROUP BY product_id HAVING SUM(quantity) > 2;",Filters products by total quantity sold.,order_items
+59,Months with revenue > 1000,"SELECT DATE_FORMAT(order_date, '%Y-%m') AS ym, SUM(total_amount) AS revenue FROM orders GROUP BY ym HAVING SUM(total_amount) > 1000;",Filters months by revenue.,orders
+60,Countries with inactive users > 0,"SELECT country, SUM(CASE WHEN is_active = FALSE THEN 1 ELSE 0 END) AS inactive_count FROM users GROUP BY country HAVING SUM(CASE WHEN is_active = FALSE THEN 1 ELSE 0 END) > 0;",Finds countries with inactive users.,users

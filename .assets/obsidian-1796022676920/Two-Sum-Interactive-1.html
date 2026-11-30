@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two Sum — Interactive Dry Run</title>
+<style>
+  :root { color-scheme: light dark; --border: #8885; --panel: #8881; --accent: #3978e8; --good: #16834a; }
+  * { box-sizing: border-box; }
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 920px; margin: 0 auto; padding: 24px; }
+  h1 { line-height: 1.2; }
+  .muted { opacity: .72; }
+  .panel { border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin: 14px 0; }
+  .stats, .array, .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .stat, .cell { flex: 1; min-width: 100px; text-align: center; padding: 12px; border: 1px solid var(--border); border-radius: 10px; }
+  .stat strong { display: block; font-size: 1.5rem; }
+  .cell strong { display: block; font-size: 1.35rem; }
+  .current { outline: 3px solid var(--accent); background: color-mix(in srgb, var(--accent) 13%, transparent); }
+  .partner { outline: 3px solid var(--good); background: color-mix(in srgb, var(--good) 13%, transparent); }
+  button { border: 1px solid var(--border); border-radius: 9px; padding: 10px 16px; font: inherit; cursor: pointer; }
+  button.primary { background: var(--accent); color: white; border-color: transparent; }
+  button:disabled { opacity: .4; cursor: not-allowed; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+  pre { padding: 14px; border-radius: 10px; overflow-x: auto; background: var(--panel); }
+  .line { padding: 2px 6px; border-radius: 5px; display: block; }
+  .active-line { background: color-mix(in srgb, var(--accent) 20%, transparent); }
+  #message { font-size: 1.05rem; }
+  .maprow { display:flex; justify-content:space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .maprow:last-child { border-bottom: 0; }
+  @media (max-width: 520px) { body { padding: 14px; } .stat { min-width: 85px; } }
+</style>
+</head>
+<body>
+<h1>Two Sum — Interactive Dry Run</h1>
+<p class="muted">Example: <code>nums = [2, 7, 11, 15]</code>, <code>target = 9</code>. Step through the algorithm and watch the HashMap change.</p>
+
+<div class="panel">
+  <div class="stats">
+    <div class="stat">Target<strong>9</strong></div>
+    <div class="stat">Current index<strong id="idx">0</strong></div>
+    <div class="stat">Current number<strong id="num">2</strong></div>
+    <div class="stat">Complement<strong id="comp">7</strong></div>
+  </div>
+  <h3>Array</h3>
+  <div id="array" class="array"></div>
+  <h3>HashMap before this step</h3>
+  <div id="map" class="panel" style="margin:0"><span class="muted">Empty — no numbers stored yet.</span></div>
+  <h3>What happens?</h3>
+  <p id="message" aria-live="polite"></p>
+  <p><strong>Result:</strong> <code id="result">No result yet</code></p>
+  <div class="actions">
+    <button id="back">← Previous</button>
+    <button id="next" class="primary">Next step →</button>
+    <button id="reset">Reset</button>
+  </div>
+  <p id="progress" class="muted"></p>
+</div>
+
+<div class="panel">
+  <h2>Code</h2>
+  <pre><code><span class="line" data-line="0">Map&lt;Integer, Integer&gt; map = new HashMap&lt;&gt;();</span><span class="line" data-line="1">for (int i = 0; i &lt; nums.length; i++) {</span><span class="line" data-line="2">    int complement = target - nums[i];</span><span class="line" data-line="3">    if (map.containsKey(complement)) {</span><span class="line" data-line="4">        return new int[]{map.get(complement), i};</span><span class="line" data-line="5">    }</span><span class="line" data-line="6">    map.put(nums[i], i);</span><span class="line" data-line="7">}</span></code></pre>
+  <p class="muted">Key = number; Value = index. The map only contains numbers from earlier iterations.</p>
+</div>
+
+<script>
+(() => {
+  const nums = [2, 7, 11, 15], target = 9;
+  // Each click advances one complete array iteration.
+  const states = [
+    {i:0, map:[], message:"Start with 2. Its complement is 9 − 2 = 7. The map is empty, so 7 is not found. Store 2 → index 0.", result:"No result yet", line:2},
+    {i:1, map:[[2,0]], message:"Now current number is 7. Its complement is 9 − 7 = 2. The map already contains 2 → index 0, so the pair is found.", result:"return [0, 1]", line:3},
+    {i:1, map:[[2,0]], message:"Because the complement exists, return the stored index (0) and current index (1). We stop here; 11 and 15 are never visited.", result:"[0, 1]", line:4}
+  ];
+  let step = 0;
+  const $ = id => document.getElementById(id);
+  function render() {
+    const s = states[step];
+    $("idx").textContent = s.i;
+    $("num").textContent = nums[s.i];
+    $("comp").textContent = target - nums[s.i];
+    $("array").innerHTML = nums.map((n,i) => {
+      let cls = i === s.i ? "current" : (step > 0 && i === 0 ? "partner" : "");
+      let label = i === s.i ? "Current" : (step > 0 && i === 0 ? "Partner" : "");
+      return `<div class="cell ${cls}"><strong>${n}</strong><span class="muted">Index ${i}</span><br><small>${label}</small></div>`;
+    }).join("");
+    $("map").innerHTML = s.map.length ? s.map.map(([k,v]) => `<div class="maprow"><span>Key: <strong>${k}</strong></span><span>Value/index: <strong>${v}</strong></span></div>`).join("") : '<span class="muted">Empty — no numbers stored yet.</span>';
+    $("message").textContent = s.message;
+    $("result").textContent = s.result;
+    document.querySelectorAll("[data-line]").forEach(el => el.classList.toggle("active-line", Number(el.dataset.line) === s.line));
+    $("back").disabled = step === 0;
+    $("next").disabled = step === states.length - 1;
+    $("progress").textContent = `Step ${step+1} of ${states.length}`;
+  }
+  $("next").addEventListener("click", () => { if (step < states.length - 1) { step++; render(); } });
+  $("back").addEventListener("click", () => { if (step > 0) { step--; render(); } });
+  $("reset").addEventListener("click", () => { step = 0; render(); });
+  render();
+})();
+</script>
+</body>
+</html>

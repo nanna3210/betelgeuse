@@ -1,0 +1,90 @@
+<h2 class="sr-only">Animated walkthrough of the two-pointer remove duplicates from sorted array algorithm</h2>
+<div id="arr" style="display:flex; gap:6px; margin:0 0 1.25rem; flex-wrap:wrap;"></div>
+
+<div style="display:flex; gap:16px; font-size:13px; color:var(--text-secondary); margin-bottom:1rem;">
+  <span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--fill-primary,#0F6E56);background-color:#0F6E56;margin-right:6px;"></span>slow</span>
+  <span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#D85A30;margin-right:6px;"></span>fast</span>
+</div>
+
+<div style="min-height:44px; font-size:14px; color:var(--text-primary); margin-bottom:1rem; padding:0.5rem 0.75rem; background:var(--surface-1); border-radius:var(--radius);" id="msg"></div>
+
+<div style="display:flex; gap:8px; align-items:center;">
+  <button id="reset">Reset</button>
+  <button id="step">Step</button>
+  <button id="play">Play</button>
+  <span style="margin-left:auto; font-size:13px; color:var(--text-secondary);" id="result"></span>
+</div>
+
+<script>
+const original = [0,0,1,1,1,2,2,3,3,4];
+let nums, slow, fast, steps, si, playing, timer;
+
+function buildSteps(){
+  nums = original.slice();
+  const trace = [];
+  slow = 0;
+  trace.push({arr: nums.slice(), slow, fast: 0, msg: "Start: slow = 0, fast begins at 1"});
+  for(fast = 1; fast < nums.length; fast++){
+    if(nums[fast] !== nums[slow]){
+      slow++;
+      nums[slow] = nums[fast];
+      trace.push({arr: nums.slice(), slow, fast, msg: "nums[fast] != nums[slow]: slow++ and copy value " + nums[slow] + " forward"});
+    } else {
+      trace.push({arr: nums.slice(), slow, fast, msg: "nums[fast] == nums[slow]: duplicate, skip"});
+    }
+  }
+  trace.push({arr: nums.slice(), slow, fast: nums.length, msg: "Done. Unique length = slow + 1 = " + (slow+1)});
+  return trace;
+}
+
+function render(){
+  const s = steps[si];
+  const arrEl = document.getElementById('arr');
+  arrEl.innerHTML = '';
+  s.arr.forEach((v, i) => {
+    const box = document.createElement('div');
+    const isSlow = i === s.slow;
+    const isFast = i === s.fast && s.fast < s.arr.length;
+    const beyond = i > s.slow;
+    box.textContent = v;
+    box.style.cssText = "width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:6px;font-size:14px;font-weight:500;border:0.5px solid var(--border);" +
+      (isSlow ? "background:#E1F5EE;color:#04342C;border:2px solid #0F6E56;" : "") +
+      (isFast ? "outline:2px solid #D85A30;outline-offset:2px;" : "") +
+      (beyond && !isSlow ? "opacity:0.45;" : "");
+    arrEl.appendChild(box);
+  });
+  document.getElementById('msg').textContent = s.msg;
+  document.getElementById('result').textContent = si === steps.length - 1 ? ("Returns " + (s.slow+1)) : ("step " + si + " / " + (steps.length-1));
+  document.getElementById('step').disabled = si >= steps.length - 1;
+}
+
+function reset(){
+  steps = buildSteps();
+  si = 0;
+  playing = false;
+  clearInterval(timer);
+  document.getElementById('play').textContent = 'Play';
+  render();
+}
+
+document.getElementById('reset').onclick = reset;
+document.getElementById('step').onclick = () => {
+  if(si < steps.length - 1){ si++; render(); }
+};
+document.getElementById('play').onclick = (e) => {
+  if(playing){
+    playing = false;
+    clearInterval(timer);
+    e.target.textContent = 'Play';
+  } else {
+    playing = true;
+    e.target.textContent = 'Pause';
+    timer = setInterval(() => {
+      if(si < steps.length - 1){ si++; render(); }
+      else { clearInterval(timer); playing = false; document.getElementById('play').textContent = 'Play'; }
+    }, 900);
+  }
+};
+
+reset();
+</script>

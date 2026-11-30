@@ -1,0 +1,26 @@
+N,Title,SQL,Explain,Tables
+1,Select all users,SELECT * FROM users;,Returns every row and column from the users table.,users
+2,Select full_name and email from users,"SELECT full_name, email FROM users;",Returns only name and email columns for all users.,users
+3,Get all active users,SELECT * FROM users WHERE is_active = TRUE;,Filters users to only those marked active.,users
+4,Get users from India,"SELECT * FROM users WHERE country = 'India';",Filters users by country.,users
+5,Get users created after 2023-01-01,"SELECT * FROM users WHERE created_at > '2023-01-01';",Returns users created after the given date.,users
+6,Get products with price > 1000,SELECT * FROM products WHERE price > 1000;,Filters products priced above 1000.,products
+7,Get products with stock < 10,SELECT * FROM products WHERE stock < 10;,Shows products with low stock.,products
+8,Get orders with status = Delivered,"SELECT * FROM orders WHERE status = 'Delivered';",Filters orders by status.,orders
+9,Get employees in IT department,"SELECT * FROM employees WHERE department = 'IT';",Filters employees by department.,employees
+10,Get employees with salary > 50000,SELECT * FROM employees WHERE salary > 50000;,Shows employees with salary above 50000.,employees
+11,Select unique cities,SELECT DISTINCT city FROM users;,Returns distinct city values from users.,users
+12,Sort users by created_at descending,SELECT * FROM users ORDER BY created_at DESC;,Sorts users by newest first.,users
+13,Sort products by price ascending,SELECT * FROM products ORDER BY price ASC;,Sorts products by cheapest first.,products
+14,Get top 5 expensive products,SELECT * FROM products ORDER BY price DESC LIMIT 5;,Returns top 5 most expensive products.,products
+15,Get first 10 users,SELECT * FROM users LIMIT 10;,Returns the first 10 users.,users
+16,Get users where city = Delhi,"SELECT * FROM users WHERE city = 'Delhi';",Filters users by city Delhi.,users
+17,Get users where country IN ('India','USA'),"SELECT * FROM users WHERE country IN ('India','USA');",Filters users by a list of countries.,users
+18,Get products between price 500 and 2000,SELECT * FROM products WHERE price BETWEEN 500 AND 2000;,Filters products by a price range.,products
+19,Get employees whose name starts with A,"SELECT * FROM employees WHERE emp_name LIKE 'A%';",Filters employees with names starting with A.,employees
+20,Get orders placed in 2024,"SELECT * FROM orders WHERE order_date >= '2024-01-01' AND order_date < '2025-01-01';",Filters orders in year 2024.,orders
+21,Get products where category = Electronics,"SELECT * FROM products WHERE category = 'Electronics';",Filters products by category.,products
+22,Count total users,SELECT COUNT(*) AS total_users FROM users;,Counts all users.,users
+23,Count active users,SELECT COUNT(*) AS active_users FROM users WHERE is_active = TRUE;,Counts users marked active.,users
+24,Get minimum product price,SELECT MIN(price) AS min_price FROM products;,Finds lowest product price.,products
+25,Get maximum employee salary,SELECT MAX(salary) AS max_salary FROM employees;,Finds highest salary.,employees

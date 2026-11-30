@@ -1,0 +1,390 @@
+{
+  "info": {
+    "name": "Sri Bank - Account Service API",
+    "description": "Complete API collection for testing the Account Service",
+    "version": "1.0.0"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "accountId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "userId",
+      "value": "550e8400-e29b-41d4-a716-446655440001",
+      "type": "string"
+    },
+    {
+      "key": "branchId",
+      "value": "550e8400-e29b-41d4-a716-446655440010",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Create Savings Account",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/accounts",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "accounts"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\": \"550e8400-e29b-41d4-a716-446655440001\",\n  \"branchId\": \"550e8400-e29b-41d4-a716-446655440010\",\n  \"accountType\": \"SAVINGS_RESIDENT\",\n  \"initialDeposit\": 5000.00,\n  \"userEmail\": \"john.doe@example.com\",\n  \"riskLevel\": \"LOW\",\n  \"createdBy\": \"admin\",\n  \"authorizedSignatories\": [\n    \"550e8400-e29b-41d4-a716-446655440001\"\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "2. Create Business Account",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/accounts",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "accounts"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\": \"550e8400-e29b-41d4-a716-446655440002\",\n  \"branchId\": \"550e8400-e29b-41d4-a716-446655440010\",\n  \"accountType\": \"CURRENT_BUSINESS\",\n  \"initialDeposit\": 50000.00,\n  \"userEmail\": \"business@company.com\",\n  \"riskLevel\": \"MEDIUM\",\n  \"createdBy\": \"admin\",\n  \"authorizedSignatories\": [\n    \"550e8400-e29b-41d4-a716-446655440002\",\n    \"550e8400-e29b-41d4-a716-446655440003\"\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "3. Create Salary Account",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/accounts",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "accounts"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\": \"550e8400-e29b-41d4-a716-446655440004\",\n  \"branchId\": \"550e8400-e29b-41d4-a716-446655440010\",\n  \"accountType\": \"SAVINGS_SALARY\",\n  \"initialDeposit\": 1000.00,\n  \"userEmail\": \"employee@company.com\",\n  \"riskLevel\": \"LOW\",\n  \"createdBy\": \"hr_system\"\n}"
+        }
+      }
+    },
+    {
+      "name": "4. Get Account by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/accounts/{{accountId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "accounts", "{{accountId}}"]
+        }
+      }
+    },
+    {
+      "name": "5. Search All Accounts",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/accounts",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "accounts"]
+        }
+      }
+    },
+    {
+      "name": "6. Search Accounts by User ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/accounts?userId={{userId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "accounts"],
+          "query": [
+            {
+              "key": "userId",
+              "value": "{{userId}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "7. Search Accounts by Status",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/accounts?status=ACTIVE",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "accounts"],
+          "query": [
+            {
+              "key": "status",
+              "value": "ACTIVE"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "8. Search Accounts by Type",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/accounts?accountType=SAVINGS_RESIDENT",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "accounts"],
+          "query": [
+            {
+              "key": "accountType",
+              "value": "SAVINGS_RESIDENT"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "9. Change Account Status to SUSPENDED",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/accounts/{{accountId}}/status",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "accounts", "{{accountId}}", "status"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"SUSPENDED\"\n}"
+        }
+      }
+    },
+    {
+      "name": "10. Change Account Status to ACTIVE",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/accounts/{{accountId}}/status",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "accounts", "{{accountId}}", "status"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"ACTIVE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "11. Update Risk Level to HIGH",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/accounts/{{accountId}}/risk-level",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "accounts", "{{accountId}}", "risk-level"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"riskLevel\": \"HIGH\"\n}"
+        }
+      }
+    },
+    {
+      "name": "12. Add Authorized Signatories",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/accounts/{{accountId}}/authorized-signatories",
+          "host": ["{{baseUrl}}"],
+          "path": [
+            "api",
+            "v1",
+            "accounts",
+            "{{accountId}}",
+            "authorized-signatories"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"authorizedSignatories\": [\n    \"550e8400-e29b-41d4-a716-446655440005\",\n    \"550e8400-e29b-41d4-a716-446655440006\"\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "13. Transfer Funds - NET_BANKING",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/accounts/transfers",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "accounts", "transfers"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fromAccountId\": \"550e8400-e29b-41d4-a716-446655440100\",\n  \"toAccountId\": \"550e8400-e29b-41d4-a716-446655440101\",\n  \"amount\": 1000.00,\n  \"initiatedBy\": \"john.doe@example.com\",\n  \"reference\": \"Payment for invoice #12345\",\n  \"channelType\": \"NET_BANKING\"\n}"
+        }
+      }
+    },
+    {
+      "name": "14. Transfer Funds - UPI",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/accounts/transfers",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "accounts", "transfers"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fromAccountId\": \"550e8400-e29b-41d4-a716-446655440100\",\n  \"toAccountId\": \"550e8400-e29b-41d4-a716-446655440101\",\n  \"amount\": 500.00,\n  \"initiatedBy\": \"john.doe@example.com\",\n  \"reference\": \"Dinner split\",\n  \"channelType\": \"UPI\"\n}"
+        }
+      }
+    },
+    {
+      "name": "15. Transfer Funds - ATM",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/accounts/transfers",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "accounts", "transfers"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fromAccountId\": \"550e8400-e29b-41d4-a716-446655440100\",\n  \"toAccountId\": \"550e8400-e29b-41d4-a716-446655440101\",\n  \"amount\": 200.00,\n  \"initiatedBy\": \"ATM_SYSTEM\",\n  \"reference\": \"ATM Transfer\",\n  \"channelType\": \"ATM\"\n}"
+        }
+      }
+    },
+    {
+      "name": "16. Download Transaction History PDF",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/accounts/history/pdf?email=john.doe@example.com",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "accounts", "history", "pdf"],
+          "query": [
+            {
+              "key": "email",
+              "value": "john.doe@example.com"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "17. Download Transaction History PDF (Date Range)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/accounts/history/pdf?email=john.doe@example.com&from=2026-02-01T00:00:00Z&to=2026-03-05T23:59:59Z",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "accounts", "history", "pdf"],
+          "query": [
+            {
+              "key": "email",
+              "value": "john.doe@example.com"
+            },
+            {
+              "key": "from",
+              "value": "2026-02-01T00:00:00Z"
+            },
+            {
+              "key": "to",
+              "value": "2026-03-05T23:59:59Z"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "18. Email Transaction History",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/accounts/history/email",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "accounts", "history", "email"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"john.doe@example.com\",\n  \"from\": \"2026-02-01T00:00:00Z\",\n  \"to\": \"2026-03-05T23:59:59Z\"\n}"
+        }
+      }
+    }
+  ]
+}
