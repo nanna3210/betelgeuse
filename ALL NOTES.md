@@ -1,4 +1,4 @@
 ---
 icon: 🗃️
 ---
-Imported from the Obsidian vault “ALL NOTES”.
+<span data-bg="green">Imported from the Obsidian vault “ALL NOTES”.</span>
