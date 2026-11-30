@@ -3,6 +3,9 @@ notionPageId: 3f5db6aa-17a8-81dd-98ff-dc24d90db708
 notionPageUrl: https://app.notion.com/p/lec1-3f5db6aa17a881dd98ffdc24d90db708
 notionLastEditedTime: 2026-10-10T05:59:00.000Z
 obsidianLastSyncedAt: 2026-10-10T05:59:15.072Z
+font: serif
+small: true
+fullWidth: true
 ---
 This diagram illustrates the **architecture of a Spring AI application** that integrates with various Large Language Models (LLMs). It’s a layered design that separates high-level developer-friendly APIs from low-level provider-specific implementations.
 
